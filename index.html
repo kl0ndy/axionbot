@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXIUMBOT — ИИ-администратор в Telegram для бизнеса</title>
+  <meta name="description" content="No-Code ИИ-администратор в Telegram: отвечает клиентам за 0.8 секунды, принимает заявки 24/7 и запускается за 3 минуты.">
+  <meta name="theme-color" content="#040611">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('axiumbot-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#818CF8"/>
+        <stop offset=".55" stop-color="#4F46E5"/>
+        <stop offset="1" stop-color="#38BDF8"/>
+      </linearGradient>
+      <symbol id="mark" viewBox="0 0 32 32">
+        <path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25L16 2.5Z" fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10.5 21.5 16 9.5l5.5 12" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.8 17h6.4" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="dash" viewBox="0 0 16 16"><path d="M4 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="tgicon" viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4ZM8.4 14.2l9.6-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4-1.7-4.9Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav-wrap">
+    <nav class="nav glass" id="nav" aria-label="Основная навигация">
+      <a href="#top" class="logo" aria-label="AXIUMBOT — на главную">
+        <svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="logo-word">AXIUMBOT</span>
+      </a>
+      <div class="nav-links">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="#top">Обзор</a>
+        <a href="#demo">Тест-драйв ИИ</a>
+        <a href="#roi">Окупаемость</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm nav-cta" type="button" data-order="Pro • 990 ₽ / мес">Запустить бота <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="status-pill reveal"><span class="dot-live" aria-hidden="true"></span><b>No-Code ИИ-платформа</b> • Запуск за 3 минуты</span>
+          <h1 class="reveal" style="--d:.08s">Умный <span class="grad">ИИ-администратор</span> в Telegram для вашего бизнеса</h1>
+          <p class="lead reveal" style="--d:.16s">Перестаньте терять клиентов из-за пропущенных звонков и долгих ответов. AXIUMBOT отвечает за доли секунды, знает ваш прайс наизусть и записывает клиентов круглосуточно — без программистов и операторов.</p>
+          <div class="hero-ctas reveal" style="--d:.24s">
+            <a href="#demo" class="btn btn-primary">Протестировать ИИ-бота <span class="arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn-ghost" data-order="Start • 0 ₽ / 7 дней">Создать бесплатно (7 дней)</button>
+          </div>
+          <div class="metrics reveal" style="--d:.32s">
+            <div class="metric"><strong>3 мин</strong><span>запуск без кода</span></div>
+            <div class="metric"><strong>0.8 сек</strong><span>средний ответ</span></div>
+            <div class="metric"><strong>24/7</strong><span>приём заявок</span></div>
+          </div>
+        </div>
+
+        <div class="live glass spot reveal" style="--d:.2s" aria-label="Демонстрация живой ленты заявок">
+          <div class="live-head">
+            <span class="live-title"><svg width="16" height="16" aria-hidden="true"><use href="#mark"/></svg>AXIUMBOT // LIVE STREAM</span>
+            <span class="badge-live"><i aria-hidden="true"></i>LIVE</span>
+          </div>
+          <div class="live-stats">
+            <div class="live-stat"><span>Заявок сегодня</span><strong id="statLeads">147</strong><em>+38%</em></div>
+            <div class="live-stat"><span>Ответ ИИ</span><strong id="statReply">0.8 с</strong><em>в норме</em></div>
+            <div class="live-stat"><span>Пропущено</span><strong>0</strong><em>за 30 дней</em></div>
+          </div>
+          <div class="spark" id="spark" aria-hidden="true"></div>
+          <ul class="feed" id="feed" aria-live="off"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="strip" aria-label="Возможности">
+      <div class="container strip-inner">
+        <article class="feature glass spot reveal">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+          <h3>Мгновенные ответы</h3>
+          <p>Клиент получает ответ раньше, чем успеет уйти к конкуренту.</p>
+        </article>
+        <article class="feature glass spot reveal" style="--d:.06s">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+          <h3>Запись и бронь</h3>
+          <p>Собирает дату, время и контакт — и отправляет готовую заявку вам в ЛС.</p>
+        </article>
+        <article class="feature glass spot reveal" style="--d:.12s">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12"/></svg></span>
+          <h3>Учится на вашем прайсе</h3>
+          <p>Вставьте текст с ценами и правилами — бот сразу отвечает по нему.</p>
+        </article>
+        <article class="feature glass spot reveal" style="--d:.18s">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+          <h3>Анти-спам защита</h3>
+          <p>Фильтрует ботов и флуд, оставляя только живых клиентов.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= DEMO ================= -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="tag">Тест-драйв</span>Попробуйте прямо сейчас</span>
+          <h2>Обучите бота за 10 секунд — и напишите ему как клиент</h2>
+          <p class="lead">Измените название и прайс слева, нажмите «Обновить знания бота», а затем задайте вопрос в чате. Ответы строятся только на вашем тексте.</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="kb glass spot reveal">
+            <div class="kb-head">
+              <h3>База знаний бота</h3>
+              <p>Всё, что бот должен знать о вашем бизнесе.</p>
+            </div>
+            <div class="field">
+              <label for="company">Название компании</label>
+              <input id="company" class="input" type="text" value="CyberArena Club" maxlength="60" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="kb">Прайс-лист и правила</label>
+              <textarea id="kb" class="textarea" spellcheck="false">Компьютерный клуб CyberArena Club
+Адрес: ул. Ленина, 24, 2 этаж (5 минут от метро Площадь Революции)
+Часы работы: круглосуточно, без выходных
+- Стандарт (RTX 4060, 165 Гц): 150 ₽/час
+- VIP-зал (RTX 4080, 360 Гц, кресла DXRacer): 250 ₽/час
+- PS5-комната до 4 человек: 400 ₽/час
+- Ночной пакет 22:00–08:00: 700 ₽
+Бронирование: от 1 часа, предоплата 50%, бронь держим 15 минут.
+Отмена брони бесплатно не позднее чем за 2 часа.
+Акция: в день рождения скидка 20% на любой тариф.
+Еда и напитки: снеки и энергетики на баре, можно заказать пиццу.</textarea>
+            </div>
+            <div class="kb-foot">
+              <span class="kb-note" id="kbNote" aria-live="polite">Бот учится на вашем тексте мгновенно</span>
+              <button type="button" class="btn btn-primary btn-sm" id="kbUpdate">Обновить знания бота</button>
+            </div>
+          </div>
+
+          <div class="tg glass reveal" style="--d:.1s" aria-label="Демо-чат Telegram">
+            <div class="tg-head">
+              <div class="tg-av"><svg aria-hidden="true"><use href="#mark" style="--x:0"/></svg></div>
+              <div class="tg-who">
+                <b><span id="tgName">CyberArena Club</span>
+                  <svg class="verified" viewBox="0 0 24 24" aria-label="Проверенный бот"><path fill="currentColor" d="M12 1.5 14.6 4l3.6-.4.8 3.5 3.1 1.9-1.3 3.4 1.3 3.4-3.1 1.9-.8 3.5-3.6-.4L12 22.5 9.4 20l-3.6.4-.8-3.5-3.1-1.9 1.3-3.4-1.3-3.4L5 6.3l.8-3.5 3.6.4L12 1.5Z"/><path d="m8 12.2 2.7 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </b>
+                <span id="tgStatus" aria-live="polite">в сети</span>
+              </div>
+              <div class="tg-tools" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </div>
+            </div>
+            <div class="tg-body" id="tgBody" role="log" aria-live="polite"></div>
+            <div class="tg-chips" aria-label="Быстрые ответы">
+              <button type="button" class="tg-chip" data-q="Привет!">Привет!</button>
+              <button type="button" class="tg-chip" data-q="Какие у вас цены?">Цены</button>
+              <button type="button" class="tg-chip" data-q="Хочу забронировать место">Забронировать</button>
+              <button type="button" class="tg-chip" data-q="Какой у вас адрес?">Адрес</button>
+              <button type="button" class="tg-chip" data-q="Какие часы работы?">Часы работы</button>
+              <button type="button" class="tg-chip" data-q="Есть скидки или акции?">Акции</button>
+              <button type="button" class="tg-chip" data-q="Как отменить бронь?">Отмена</button>
+            </div>
+            <form class="tg-input" id="tgForm" autocomplete="off">
+              <label for="tgInput" class="sr-only">Сообщение боту</label>
+              <input id="tgInput" type="text" placeholder="Напишите сообщение…" maxlength="300">
+              <button type="submit" class="send" id="tgSend" disabled aria-label="Отправить">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROI ================= -->
+    <section id="roi">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><span class="tag">Окупаемость</span>Калькулятор прибыли</span>
+          <h2>Сколько денег вы теряете на пропущенных заявках</h2>
+          <p class="lead">Передвиньте ползунки — и посмотрите, какую выручку AXIUMBOT вернёт вашему бизнесу каждый месяц.</p>
+        </div>
+
+        <div class="roi glass reveal">
+          <div class="roi-controls">
+            <div class="slider-row">
+              <div class="slider-top"><label for="rInq">Обращений в день</label><output id="oInq" for="rInq">25</output></div>
+              <input type="range" class="range" id="rInq" min="5" max="80" step="1" value="25">
+              <div class="slider-scale" aria-hidden="true"><span>5</span><span>80</span></div>
+            </div>
+            <div class="slider-row">
+              <div class="slider-top"><label for="rCheck">Средний чек</label><output id="oCheck" for="rCheck">1 500 ₽</output></div>
+              <input type="range" class="range" id="rCheck" min="300" max="5000" step="100" value="1500">
+              <div class="slider-scale" aria-hidden="true"><span>300 ₽</span><span>5 000 ₽</span></div>
+            </div>
+            <p class="roi-assume">Расчёт: в среднем 32% обращений теряются из-за пропущенных звонков и ответов дольше 5 минут. AXIUMBOT возвращает 85% из них, 45% становятся покупкой.</p>
+          </div>
+          <div class="roi-result" aria-live="polite">
+            <small>Возвращённая выручка в месяц</small>
+            <div class="roi-big grad" id="roiBig">0 ₽</div>
+            <div class="roi-rows">
+              <div><span>Сейчас теряется обращений</span><b id="rLost">—</b></div>
+              <div><span>Новых клиентов в месяц</span><b class="pos" id="rClients">—</b></div>
+              <div><span>Дополнительно за год</span><b id="rYear">—</b></div>
+              <div><span>Окупаемость тарифа Pro</span><b class="pos" id="rRoi">—</b></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" data-order="Pro • 990 ₽ / мес">Вернуть эти деньги <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow"><span class="tag">Тарифы</span>1 умный бот на любом плане</span>
+          <h2>Прозрачные цены без скрытых платежей</h2>
+          <p class="lead">Начните бесплатно, а когда бот начнёт приносить заявки — выберите подходящий тариф.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="plan glass spot reveal">
+            <div class="plan-top">
+              <div class="plan-name"><h3>Start</h3></div>
+              <p class="plan-desc">Проверьте ИИ на реальных клиентах.</p>
+            </div>
+            <div class="plan-price"><strong>0 ₽</strong><span>/ 7 дней</span></div>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>До 150 ответов</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Заявки в личные сообщения</li>
+              <li class="muted"><svg aria-hidden="true"><use href="#dash"/></svg>Подпись платформы</li>
+            </ul>
+            <button type="button" class="btn btn-ghost btn-block" data-order="Start • 0 ₽ / 7 дней">Начать бесплатно</button>
+          </article>
+
+          <article class="plan glass spot featured reveal" style="--d:.06s">
+            <div class="plan-top">
+              <div class="plan-name"><h3>Pro</h3><span class="hit">Хит продаж</span></div>
+              <p class="plan-desc">Для бизнеса, который принимает заявки каждый день.</p>
+            </div>
+            <div class="plan-price"><strong>990 ₽</strong><span>/ мес</span></div>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот без ограничений срока</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>До 3 000 ответов в месяц</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Без рекламной подписи</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Анти-спам защита</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-order="Pro • 990 ₽ / мес">Подключить Pro <span class="arrow" aria-hidden="true">→</span></button>
+          </article>
+
+          <article class="plan glass spot reveal" style="--d:.12s">
+            <div class="plan-top">
+              <div class="plan-name"><h3>Business</h3></div>
+              <p class="plan-desc">Максимум интеллекта и автоматизации.</p>
+            </div>
+            <div class="plan-price"><strong>1 990 ₽</strong><span>/ мес</span></div>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Топовые модели ИИ</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>До 10 000 ответов в месяц</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Экспорт в Google Таблицы</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Рассылки по базе клиентов</li>
+            </ul>
+            <button type="button" class="btn btn-ghost btn-block" data-order="Business • 1 990 ₽ / мес">Выбрать Business</button>
+          </article>
+
+          <article class="plan glass spot reveal" style="--d:.18s">
+            <div class="plan-top">
+              <div class="plan-name"><h3>VIP «Под ключ»</h3><span class="vip-tag">Разово</span></div>
+              <p class="plan-desc">Мы всё настроим за вас.</p>
+            </div>
+            <div class="plan-price"><strong>5 990 ₽</strong><span>/ разово</span></div>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Настройка под ключ за 15 минут</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>2 месяца тарифа Pro включены</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Составим базу знаний за вас</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Персональный менеджер</li>
+            </ul>
+            <button type="button" class="btn btn-ghost btn-block" data-order="VIP «Под ключ» • 5 990 ₽ разово">Заказать настройку</button>
+          </article>
+        </div>
+        <p class="price-note reveal">Оплата картой РФ или по счёту для юрлиц. Отмена подписки в один клик.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="container faq-wrap">
+        <div class="faq-side reveal">
+          <span class="eyebrow"><span class="tag">FAQ</span>Частые вопросы</span>
+          <h2>Отвечаем честно и по делу</h2>
+          <p class="lead">Не нашли ответ? Напишите нам в Telegram — ответим за пару минут.</p>
+          <a class="btn btn-ghost tg-link" href="https://t.me/kl0ndy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="#tgicon"/></svg>Написать @kl0ndy</a>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item glass reveal">
+            <button class="faq-q" type="button" aria-expanded="false">Нужно ли уметь программировать?<span class="pm" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Нет. Вы создаёте бота в @BotFather, вставляете токен и текст с прайсом — AXIUMBOT делает всё остальное. Весь процесс занимает около 3 минут.</p></div></div>
+          </div>
+          <div class="faq-item glass reveal" style="--d:.05s">
+            <button class="faq-q" type="button" aria-expanded="false">Что будет, если бот не знает ответа?<span class="pm" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Бот не выдумывает: он отвечает только по вашей базе знаний. Если информации нет, он вежливо соберёт контакт клиента и мгновенно перешлёт вопрос вам в личные сообщения.</p></div></div>
+          </div>
+          <div class="faq-item glass reveal" style="--d:.1s">
+            <button class="faq-q" type="button" aria-expanded="false">Куда приходят заявки и брони?<span class="pm" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Готовые заявки с именем, контактом, датой и временем приходят вам в Telegram. На тарифе Business их можно автоматически выгружать в Google Таблицы.</p></div></div>
+          </div>
+          <div class="faq-item glass reveal" style="--d:.15s">
+            <button class="faq-q" type="button" aria-expanded="false">Безопасно ли передавать токен бота?<span class="pm" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Токен хранится в зашифрованном виде и используется только для работы вашего бота. Вы можете в любой момент перевыпустить его в @BotFather — доступ платформы сразу прекратится.</p></div></div>
+          </div>
+          <div class="faq-item glass reveal" style="--d:.2s">
+            <button class="faq-q" type="button" aria-expanded="false">Можно ли сменить тариф или отменить подписку?<span class="pm" aria-hidden="true"></span></button>
+            <div class="faq-a"><div><p>Да, тариф меняется в любой момент, а остаток оплаченного периода пересчитывается автоматически. Подписка отменяется в один клик — без звонков и писем.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section style="padding-top:20px">
+      <div class="container">
+        <div class="cta-band glass spot reveal">
+          <h2>Пусть ИИ работает, пока вы спите</h2>
+          <p class="lead">Подключите AXIUMBOT за 3 минуты и перестаньте терять клиентов уже сегодня.</p>
+          <div class="hero-ctas" style="justify-content:center">
+            <button type="button" class="btn btn-primary" data-order="Start • 0 ₽ / 7 дней">Создать бесплатно <span class="arrow" aria-hidden="true">→</span></button>
+            <a href="#demo" class="btn btn-ghost">Протестировать ИИ-бота</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="dock glass">
+        <div class="dock-brand">
+          <a href="#top" class="logo" aria-label="AXIUMBOT — на главную">
+            <svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="logo-word">AXIUMBOT</span>
+          </a>
+          <p>No-Code ИИ-администратор в Telegram, который отвечает клиентам и принимает заявки 24/7.</p>
+          <span class="sys"><i aria-hidden="true"></i>Все серверы активны • 99.98%</span>
+        </div>
+        <div>
+          <h4>Продукт</h4>
+          <ul>
+            <li><a href="#top">Обзор</a></li>
+            <li><a href="#demo">Тест-драйв ИИ</a></li>
+            <li><a href="#roi">Окупаемость</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><button type="button" data-order="VIP «Под ключ» • 5 990 ₽ разово">Настройка под ключ</button></li>
+            <li><button type="button" data-order="Business • 1 990 ₽ / мес">Для бизнеса</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Поддержка</h4>
+          <ul>
+            <li><a class="tg-link" href="https://t.me/kl0ndy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tgicon"/></svg>@kl0ndy</a></li>
+            <li><a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> AXIUMBOT. Все права защищены.</span>
+        <span>Сделано для бизнеса в Telegram</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ORDER MODAL ================= -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-head">
+        <span class="modal-plan" id="modalPlan">Pro • 990 ₽ / мес</span>
+        <h3 id="modalTitle">Подключение AXIUMBOT</h3>
+        <p class="lead" style="font-size:15px">Оставьте контакт — менеджер настроит бота и пришлёт ссылку на оплату.</p>
+      </div>
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="oUser">Ваш Telegram @username</label>
+          <input id="oUser" class="input" type="text" placeholder="@username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="oToken">API-токен от @BotFather <span style="font-weight:500;color:var(--faint)">(необязательно)</span></label>
+          <input id="oToken" class="input" type="password" placeholder="123456789:AAH…" autocomplete="off" spellcheck="false">
+          <span class="hint">Токен не отправляется в сообщении — передадите его менеджеру при настройке.</span>
+        </div>
+        <p class="err" id="oErr" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block">Отправить заявку <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+      <div class="modal-success">
+        <span class="success-ic"><svg aria-hidden="true"><use href="#check"/></svg></span>
+        <h3>Заявка готова</h3>
+        <p id="successText"></p>
+        <a class="btn btn-primary btn-block tg-link" id="successLink" href="https://t.me/kl0ndy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="#tgicon"/></svg>Отправить в Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
