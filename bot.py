@@ -18,6 +18,32 @@ from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
 load_dotenv()
+from datetime import datetime, timedelta, timezone
+
+TZ = timezone(timedelta(hours=7))  # Барнаул, UTC+7
+WEEKDAYS = (
+    "понедельник",
+    "вторник",
+    "среда",
+    "четверг",
+    "пятница",
+    "суббота",
+    "воскресенье",
+)
+
+def build_date_hint() -> str:
+    today = datetime.now(TZ).date()
+    labels = ("сегодня", "завтра", "послезавтра", "послепослезавтра")
+    lines = [
+        f"- {label}: {(today + timedelta(days=i)).strftime('%d.%m.%Y')} ({WEEKDAYS[(today + timedelta(days=i)).weekday()]})"
+        for i, label in enumerate(labels)
+    ]
+    return (
+        "Текущий календарь (часовой пояс UTC+7):\n"
+        + "\n".join(lines)
+        + "\nВсегда переводи слова «сегодня», «завтра», «послезавтра», «послепослезавтра» "
+        "в точную дату формата ДД.ММ.ГГГГ и указывай её и в ответе клиенту, и в поле «Дата и время» блока [BOOKING]."
+    )
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 VSEGPT_API_KEY = os.environ["VSEGPT_API_KEY"]
@@ -258,7 +284,10 @@ async def handle_text(message: Message) -> None:
     try:
         resp = await client.chat.completions.create(
             model=VSEGPT_MODEL,
-            messages=[{"role": "system", "content": SYSTEM_PROMPT}, *user_history],
+                        messages=[
+                {"role": "system", "content": f"{SYSTEM_PROMPT}\n\n{build_date_hint()}"},
+                *user_history,
+            ],
             temperature=0.3,
             max_tokens=260,
         )
