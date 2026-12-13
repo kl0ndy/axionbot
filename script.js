@@ -211,30 +211,51 @@
   /* ================= hero live stream ================= */
   const feed = $('#feed');
   const people = [
-    ['Алина К.', 'VIP-зал на 19:00, 3 часа', 'ok', 'Бронь'],
-    ['Дмитрий', 'Сколько стоит ночной пакет?', 'ai', 'ИИ ответил'],
-    ['Мария С.', 'Запись на маникюр, сб 12:30', 'ok', 'Бронь'],
-    ['Игорь П.', 'Есть свободные места сейчас?', 'ai', 'ИИ ответил'],
-    ['Студия Лофт', 'Аренда зала, пт 18:00–21:00', 'new', 'Заявка'],
-    ['Кирилл', 'PS5-комната на 4 человек', 'ok', 'Бронь'],
-    ['Елена В.', 'Можно ли перенести визит?', 'ai', 'ИИ ответил'],
-    ['Артём', 'Хочу абонемент на месяц', 'new', 'Заявка'],
-    ['Ольга Н.', 'Какой у вас адрес?', 'ai', 'ИИ ответил'],
-    ['Тимур', 'Стрижка + борода, вс 15:00', 'ok', 'Бронь'],
+    ['Артём', 'PS5-комната на 4 чел, сегодня 22:00', 'ok', 'Бронь'],
+    ['Данил', 'Есть свободные ПК в VIP-зоне?', 'ai', 'ИИ ответил'],
+    ['Кирилл С.', 'Ночной пакет на 2 лица', 'new', 'Новая заявка'],
+    ['Игорь', 'Сколько стоит час на RTX 4060?', 'ai', 'ИИ ответил'],
+    ['Максим', 'VIP-зал на завтра, 19:00, на 3 часа', 'ok', 'Бронь'],
+    ['Софья С.', 'Забронируйте VIP-зал на 1 человека на 4 часа, сегодня 18:30', 'regular', 'Постоянный', 'new', 'Новая заявка'],
+    ['Егор', 'Можно заказать пиццу к вам?', 'ai', 'ИИ ответил'],
+    ['Анна', 'Забронируйте 2 места рядом, пожалуйста', 'ok', 'Бронь'],
+    ['Тимур', 'У меня ДР, есть скидки?', 'ai', 'ИИ ответил'],
+    ['Влад', 'Перенесите мою бронь на час позже', 'new', 'Новая заявка'],
+    ['Сергей', 'Оплатил предоплату, вот скриншот', 'ok', 'Бронь'],
   ];
   const avGrads = ['linear-gradient(135deg,#4338CA,#8B5CF6)', 'linear-gradient(135deg,#6366F1,#38BDF8)', 'linear-gradient(135deg,#8B5CF6,#6366F1)', 'linear-gradient(135deg,#4338CA,#38BDF8)'];
   let feedIdx = 0;
-  const pushFeed = () => {
-    const [name, text, kind, label] = people[feedIdx % people.length];
+    const pushFeed = () => {
+    const person = people[feedIdx % people.length];
+    const [name, text, kind1, label1, kind2, label2] = person;
+    
+    // Формируем плашки
+    let badges = `<span class="chip-s ${kind1}">${label1}</span>`;
+    if (kind2 && label2) {
+      badges += `<span class="chip-s ${kind2}" style="margin-left: 4px;">${label2}</span>`;
+    }
+
+    // Проверяем: если это постоянный клиент, даем ему золотой градиент
+    let avBg = avGrads[feedIdx % avGrads.length];
+    let avShadow = 'none';
+    if (kind1 === 'regular') {
+      avBg = 'linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%)'; // Золотой градиент
+      avShadow = '0 0 12px rgba(245, 158, 11, 0.4)'; // Легкое свечение
+    }
+
     const li = document.createElement('li');
     li.innerHTML = `
-      <div class="av" style="background:${avGrads[feedIdx % avGrads.length]}" aria-hidden="true">${name[0]}</div>
+      <div class="av" style="background:${avBg}; box-shadow:${avShadow};" aria-hidden="true">${name[0]}</div>
       <div class="txt"><b>${name}</b><span>${text}</span></div>
-      <div class="meta"><span class="chip-s ${kind}">${label}</span><time>${now()}</time></div>`;
+      <div class="meta">
+        <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">${badges}</div>
+        <time>${now()}</time>
+      </div>`;
     feed.prepend(li);
     while (feed.children.length > 6) feed.lastElementChild.remove();
     feedIdx++;
   };
+    feed.innerHTML = ''; // Очищаем ленту перед стартом
   for (let i = 0; i < 5; i++) pushFeed();
 
   const statLeads = $('#statLeads');
@@ -899,7 +920,7 @@
   const rInq = $('#rInq');
   const rCheck = $('#rCheck');
   const roiBig = $('#roiBig');
-  const LOST = 0.32, RECOVER = 0.85, CONV = 0.45, PLAN = 990;
+  const LOST = 0.30, RECOVER = 0.85, CONV = 0.45, PLAN = 990; // 30% как в тексте
   let shown = 0, roiFrame = 0;
   const animateTo = (target) => {
     cancelAnimationFrame(roiFrame);
@@ -955,10 +976,10 @@
 
   /* ================= order modal ================= */
   const PLANS = {
-    start: { name: 'Start', price: '0 ₽ / 3 дня', free: true },
-    pro: { name: 'Pro', price: '990 ₽ / мес' },
-    business: { name: 'Business', price: '1 990 ₽ / мес' },
-    vip: { name: 'VIP «Под ключ»', price: '5 990 ₽ разово' },
+    Trial: { name: 'Trial (Пробный)', price: '0 ₽ / 7 дней', free: true },
+    Drive: { name: 'Drive (Драйв)', price: '990 ₽ / мес' },
+    Turbo: { name: 'Turbo (Турбо)', price: '1 990 ₽ / мес' },
+    Custom: { name: 'Custom (Под ключ)', price: '5 990 ₽ разово' },
   };
   const METHODS = { sbp: 'СБП', card: 'Банковская карта', free: 'Бесплатный тест' };
   const modal = $('#orderModal');
@@ -971,7 +992,7 @@
   const err = $('#oErr');
   const copyStatus = $('#copyStatus');
   let lastFocus = null;
-  let currentPlan = 'pro';
+  let currentPlan = 'Drive';
   let requestText = '';
 
   const renderMethods = (plan) => {
@@ -991,7 +1012,7 @@
 
   const openModal = (slug) => {
     lastFocus = document.activeElement;
-    currentPlan = PLANS[slug] ? slug : 'pro';
+    currentPlan = PLANS[slug] ? slug : 'Drive';
     const plan = PLANS[currentPlan];
     orderForm.reset();
     $('#oPlanName').textContent = plan.name;

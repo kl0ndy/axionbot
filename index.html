@@ -52,7 +52,7 @@
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="btn btn-primary btn-sm nav-cta" type="button" data-plan="pro">Запустить бота <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn-primary btn-sm nav-cta" type="button" data-plan="Drive">Запустить бота <span class="arrow" aria-hidden="true">→</span></button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -71,17 +71,20 @@
           <p class="lead reveal" style="--d:.16s">ИИ-администратор отвечает по вашему прайсу круглосуточно и присылает готовую заявку в чат админов. Без настройки и сложных интеграций.</p>
           <div class="hero-ctas reveal" style="--d:.24s">
             <a href="#demo" class="btn btn-primary">Протестировать бота <span class="arrow" aria-hidden="true">→</span></a>
-            <button type="button" class="btn btn-ghost" data-plan="start">Запустить тест на 3 дня</button>
+            <button type="button" class="btn btn-ghost" data-plan="Trial">Запустить тест на 7 дней</button>
           </div>
           <div class="metrics reveal" style="--d:.32s">
             <div class="metric"><strong>0,8 сек</strong><span>средний ответ</span></div>
             <div class="metric"><strong>0</strong><span>пропущенных броней</span></div>
             <div class="metric"><strong>24/7</strong><span>приём заявок</span></div>
           </div>
-            </div>
-
+        </div>
         <div class="hero-visual">
           <div class="hero-stage">
+            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sky-text); margin-bottom: 14px; padding-right: 20px; text-transform: uppercase; letter-spacing: 0.05em;">
+              <span class="dot-live" style="width: 8px; height: 8px; box-shadow: 0 0 0 3px var(--ok-soft);"></span>
+              <span>Так выглядит чат админа</span>
+            </div>
             <div class="live glass spot reveal" style="--d:.2s" aria-label="Демонстрация живой ленты заявок">
               <div class="live-head">
                 <span class="live-title">Поток заявок</span>
@@ -242,7 +245,7 @@
               <input type="range" class="range" id="rCheck" min="300" max="5000" step="100" value="1500">
               <div class="slider-scale" aria-hidden="true"><span>300 ₽</span><span>5 000 ₽</span></div>
             </div>
-            <p class="roi-assume">Расчёт: в среднем 32% обращений теряются из-за пропущенных звонков и ответов дольше 5 минут. AXIUMBOT возвращает 85% из них, 45% становятся покупкой.</p>
+            <p class="roi-assume">Расчёт: обычно 30% клиентов уходят, если им не ответили за 5 минут (особенно ночью). AXIUMBOT возвращает 85% из них, и почти половина таких клиентов совершает покупку.</p>
           </div>
           <div class="roi-result" aria-live="polite">
             <small>Возвращённая выручка в месяц</small>
@@ -251,9 +254,9 @@
               <div><span>Сейчас теряется обращений</span><b id="rLost">—</b></div>
               <div><span>Новых клиентов в месяц</span><b class="pos" id="rClients">—</b></div>
               <div><span>Дополнительно за год</span><b id="rYear">—</b></div>
-              <div><span>Окупаемость тарифа Pro</span><b class="pos" id="rRoi">—</b></div>
+              <div><span>Окупаемость тарифа Drive</span><b class="pos" id="rRoi">—</b></div>
             </div>
-            <button type="button" class="btn btn-primary btn-block" data-plan="pro">Вернуть эти деньги <span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn-primary btn-block" data-plan="Drive">Вернуть эти деньги <span class="arrow" aria-hidden="true">→</span></button>
           </div>
         </div>
       </div>
@@ -277,68 +280,77 @@
           </div>
         </div>
 
-        <div class="price-grid">          
-        <article class="plan glass spot reveal">
+        <div class="price-grid">
+          <article class="plan glass spot reveal">
             <div class="plan-top">
-              <div class="plan-name"><h3>Start</h3></div>
-              <p class="plan-desc">Тест на реальных клиентах без риска.</p>
+              <div class="plan-name"><h3>Trial <span class="plan-sub">Пробный</span></h3></div>
+              <p class="plan-desc">Проверьте на реальных клиентах целую неделю.</p>
             </div>
-            <div class="plan-price"><strong>0 ₽</strong><span>/ 3 дня</span></div>
+            <div class="plan-price"><strong>0 ₽</strong><span>/ 7 дней</span></div>
             <ul>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>До 150 ответов</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Заявки в личные сообщения</li>
-              <li class="muted"><svg aria-hidden="true"><use href="#dash"/></svg>Подпись платформы</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>ИИ-бот в Telegram (отвечает 24/7)</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>До 150 ответов клиентам</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Сбор заявок вам в личку</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Бот учится по вашему прайсу</li>
+              <li class="muted"><svg aria-hidden="true"><use href="#dash"/></svg>С рекламной подписью</li>
             </ul>
-            <button type="button" class="btn btn-ghost btn-block" data-plan="start">Запустить тест</button>
-        </article>
+            <button type="button" class="btn btn-ghost btn-block" data-plan="start">Начать тест</button>
+          </article>
 
           <article class="plan glass spot featured reveal" style="--d:.06s">
             <div class="plan-top">
-              <div class="plan-name"><h3>Pro</h3><span class="hit">Хит продаж</span></div>
-              <p class="plan-desc">Для бизнеса, который принимает заявки каждый день.</p>
+              <div class="plan-name"><h3>Drive <span class="plan-sub">Драйв</span></h3><span class="hit">Хит продаж</span></div>
+              <p class="plan-desc">Для клуба, который принимает заявки каждый день.</p>
             </div>
-            <div class="plan-price"><strong data-plan-price="pro" data-m="990" data-y="790" data-v="990">990 ₽</strong><span data-per>/ мес</span></div>
+            <div class="plan-price"><strong data-plan-price="Drive" data-m="990" data-y="790" data-v="990">990 ₽</strong><span data-per>/ мес</span></div>
             <ul>
               <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот без ограничений срока</li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>До 3 000 ответов в месяц</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Без рекламной подписи</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Защита от спама</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Заявки падают в чат админов</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Защита от спама и флуда</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Без рекламной подписи AXIUMBOT</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Поддержка в Telegram</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-block" data-plan="pro">Подключить Pro <span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn-primary btn-block" data-plan="Drive">Подключить Drive <span class="arrow" aria-hidden="true">→</span></button>
           </article>
 
           <article class="plan glass spot reveal" style="--d:.12s">
             <div class="plan-top">
-              <div class="plan-name"><h3>Business</h3></div>
-              <p class="plan-desc">Максимум интеллекта и автоматизации.</p>
+              <div class="plan-name"><h3>Turbo <span class="plan-sub">Турбо</span></h3></div>
+              <p class="plan-desc">Максимум интеллекта: голос, картинки, выгрузки.</p>
             </div>
-            <div class="plan-price"><strong data-plan-price="business" data-m="1990" data-y="1590" data-v="1990">1 990 ₽</strong><span data-per>/ мес</span></div>
+            <div class="plan-price"><strong data-plan-price="Turbo" data-m="1990" data-y="1590" data-v="1990">1 990 ₽</strong><span data-per>/ мес</span></div>
             <ul>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Топовые модели ИИ</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Всё из тарифа Drive</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span><strong>Улучшенная модель ИИ</strong> (умнее и точнее)</span></li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>До 10 000 ответов в месяц</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Экспорт в Google Таблицы</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Рассылки по базе клиентов</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Понимает голосовые сообщения</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Распознает скриншоты предоплаты</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Выгрузка заявок в Excel / Google Таблицы</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Авторассылки по базе клиентов</li>
             </ul>
-            <button type="button" class="btn btn-ghost btn-block" data-plan="business">Выбрать Business</button>
+            <button type="button" class="btn btn-ghost btn-block" data-plan="Turbo">Выбрать Turbo</button>
           </article>
 
           <article class="plan glass spot reveal" style="--d:.18s">
             <div class="plan-top">
-              <div class="plan-name"><h3>VIP «Под ключ»</h3><span class="vip-tag">Разово</span></div>
+              <div class="plan-name"><h3>Custom <span class="plan-sub">Под ключ</span></h3></div>
               <p class="plan-desc">Мы всё настроим за вас.</p>
             </div>
             <div class="plan-price"><strong>5 990 ₽</strong><span>/ разово</span></div>
             <ul>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Настройка под ключ за 15 минут</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>2 месяца тарифа Pro включены</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Составим базу знаний за вас</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Персональный менеджер</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Полная настройка за вас (от 15 мин)</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>1 месяц тарифа Turbo в подарок</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span><strong>Улучшенная модель ИИ</strong> (включена)</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Соберем базу знаний и прайс за вас</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Подключим бота к чату админов</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Персональный менеджер (я на связи)</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Гарантия стабильной работы</li>
             </ul>
-            <button type="button" class="btn btn-ghost btn-block" data-plan="vip">Заказать настройку</button>
+            <button type="button" class="btn btn-ghost btn-block" data-plan="Custom">Заказать настройку</button>
           </article>
         </div>
-        <p class="price-note reveal">Оплата картой РФ или по счёту для юрлиц. Отмена подписки в один клик.</p>
+        <p class="price-note reveal">Оплата картой РФ или через СБП. Работаем официально (самозанятый), чек приходит на почту. Отмена подписки в один клик.</p>
       </div>
     </section>
 
@@ -362,7 +374,7 @@
           </div>
           <div class="faq-item glass reveal" style="--d:.1s">
             <button class="faq-q" type="button" aria-expanded="false">Куда приходят заявки и брони?<span class="pm" aria-hidden="true"></span></button>
-            <div class="faq-a"><div><p>Готовые заявки с именем, контактом, датой и временем приходят вам в Telegram. На тарифе Business их можно автоматически выгружать в Google Таблицы.</p></div></div>
+            <div class="faq-a"><div><p>Готовые заявки с именем, контактом, датой и временем приходят вам в Telegram. На тарифе Turbo их можно автоматически выгружать в Google Таблицы.</p></div></div>
           </div>
           <div class="faq-item glass reveal" style="--d:.15s">
             <button class="faq-q" type="button" aria-expanded="false">Безопасно ли передавать токен бота?<span class="pm" aria-hidden="true"></span></button>
@@ -383,7 +395,7 @@
           <h2>Пусть ИИ работает, пока вы спите</h2>
           <p class="lead">Подключите AXIUMBOT за 3 минуты и перестаньте терять клиентов уже сегодня.</p>
           <div class="hero-ctas">
-            <button type="button" class="btn btn-primary" data-plan="start">Создать бесплатно <span class="arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="btn btn-primary" data-plan="Trial">Создать бесплатно <span class="arrow" aria-hidden="true">→</span></button>
             <a href="#demo" class="btn btn-ghost">Протестировать бота</a>
           </div>
         </div>
@@ -415,22 +427,25 @@
           <h4>Компания</h4>
           <ul>
             <li><a href="#faq">Вопросы и ответы</a></li>
-            <li><button type="button" data-plan="vip">Настройка под ключ</button></li>
-            <li><button type="button" data-plan="business">Для бизнеса</button></li>
+            <li><button type="button" data-plan="Custom">Настройка под ключ</button></li>
+            <li><button type="button" data-plan="Turbo">Для бизнеса</button></li>
           </ul>
         </div>
         <div>
           <h4>Поддержка</h4>
           <ul>
             <li><a class="tg-link" data-tg="faq" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tgicon"/></svg>@axiumbot_support_bot</a></li>
-            <li><button type="button" data-plan="start">Оставить заявку</button></li>
+            <li><button type="button" data-plan="Trial">Оставить заявку</button></li>
             <li><a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-bottom">
         <span>© <span id="year">2026</span> AXIUMBOT. Все права защищены.</span>
-        <span>Сделано для бизнеса в Telegram</span>
+        <span style="display:flex; gap:16px;">
+          <a href="#" style="color:var(--muted);">Политика конфиденциальности</a>
+          <a href="#" style="color:var(--muted);">Публичная оферта</a>
+        </span>
       </div>
     </div>
   </footer>
@@ -450,7 +465,7 @@
 
       <form id="orderForm" class="modal-step" novalidate>
         <div class="order-line">
-          <div><small>Выбранный тариф</small><b id="oPlanName">Pro</b></div>
+          <div><small>Выбранный тариф</small><b id="oPlanName">Drive</b></div>
           <strong id="oPlanPrice">990 ₽ / мес</strong>
         </div>
         <fieldset class="pay-group">
@@ -493,6 +508,17 @@
     </div>
   </div>
 
-  <script src="script.js?v=20"></script>
+    <script src="script.js?v=20"></script>
+  
+  <!-- Красивые эмодзи (iOS стиль) -->
+  <script src="https://twemoji.maxcdn.com/v/latest/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+    });
+  </script>
+
+</body>
+</html>
 </body>
 </html>
