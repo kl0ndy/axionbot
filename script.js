@@ -41,8 +41,19 @@
   applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
   themeBtn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.classList.add('theme-switching');
     applyTheme(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
     try { localStorage.setItem('axiumbot-theme', next); } catch (e) { /* storage unavailable */ }
+  });
+
+  /* ================= support bot links ================= */
+  const SUPPORT_BOT = 'axiumbot_support_bot';
+  const tgUrl = (slug) => 'https://' + ['t', 'me'].join('.') + '/' + SUPPORT_BOT + '?start=' + encodeURIComponent(slug);
+  $$('[data-tg]').forEach((a) => {
+    a.href = tgUrl(a.dataset.tg || 'faq');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
   });
 
   /* ================= navbar: sliding pill ================= */
@@ -894,23 +905,56 @@
   });
 
   /* ================= order modal ================= */
+  const PLANS = {
+    start: { name: 'Start', price: '0 ₽ / 7 дней', free: true },
+    pro: { name: 'Pro', price: '990 ₽ / мес' },
+    business: { name: 'Business', price: '1 990 ₽ / мес' },
+    vip: { name: 'VIP «Под ключ»', price: '5 990 ₽ разово' },
+  };
+  const METHODS = { sbp: 'СБП', card: 'Банковская карта', free: 'Бесплатный тест' };
   const modal = $('#orderModal');
   const orderForm = $('#orderForm');
+  const confirmStep = $('#confirmStep');
+  const payBox = $('#payMethods');
+  const bInput = $('#oBiz');
   const uInput = $('#oUser');
   const tInput = $('#oToken');
   const err = $('#oErr');
+  const copyStatus = $('#copyStatus');
   let lastFocus = null;
+  let currentPlan = 'pro';
+  let requestText = '';
 
-  const openModal = (plan) => {
+  const renderMethods = (plan) => {
+    const opts = plan.free ? ['free'] : ['sbp', 'card'];
+    payBox.innerHTML = opts.map((v, i) =>
+      `<label class="pay-opt"><input type="radio" name="payMethod" value="${v}"${i === 0 ? ' checked' : ''}><span>${METHODS[v]}</span></label>`
+    ).join('');
+  };
+  const setStep = (n) => {
+    modal.dataset.step = String(n);
+    orderForm.hidden = n !== 1;
+    confirmStep.hidden = n !== 2;
+    $$('.modal-steps i', modal).forEach((d, i) => d.classList.toggle('on', i < n));
+    $('#modalStepLabel').textContent = n === 1 ? 'Шаг 1 из 2 · Заказ и оплата' : 'Шаг 2 из 2 · Подтверждение';
+    $('#modalTitle').textContent = n === 1 ? 'Оформление тарифа' : 'Заявка готова';
+  };
+
+  const openModal = (slug) => {
     lastFocus = document.activeElement;
-    $('#modalPlan').textContent = plan || 'Pro • 990 ₽ / мес';
-    modal.classList.remove('done');
+    currentPlan = PLANS[slug] ? slug : 'pro';
+    const plan = PLANS[currentPlan];
     orderForm.reset();
+    $('#oPlanName').textContent = plan.name;
+    $('#oPlanPrice').textContent = plan.price;
+    renderMethods(plan);
     err.textContent = '';
+    copyStatus.textContent = '';
+    setStep(1);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => uInput.focus(), 60);
+    setTimeout(() => bInput.focus(), 60);
   };
   const closeModal = () => {
     modal.classList.remove('open');
@@ -918,7 +962,7 @@
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   };
-  $$('[data-order]').forEach((b) => b.addEventListener('click', () => { closeMenu(); openModal(b.dataset.order); }));
+  $$('[data-plan]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); openModal(b.dataset.plan); }));
   $$('[data-close]').forEach((b) => b.addEventListener('click', closeModal));
   document.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('open')) return;
@@ -932,27 +976,78 @@
     }
   });
 
-  const submitOrder = () => {
+  const makeCode = () =>
+    'AX-' + Date.now().toString(36).slice(-4).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+  const goConfirm = () => {
+    const biz = bInput.value.trim().replace(/\s+/g, ' ');
+    if (biz.length < 2 || biz.length > 60) { err.textContent = 'Укажите название бизнеса: от 2 до 60 символов.'; bInput.focus(); return; }
     let u = uInput.value.trim();
     if (u && !u.startsWith('@')) u = '@' + u;
     if (!/^@[A-Za-z0-9_]{5,32}$/.test(u)) { err.textContent = 'Укажите корректный @username: 5–32 символа, латиница, цифры и «_».'; uInput.focus(); return; }
     const token = tInput.value.trim();
     if (token && !/^\d{6,12}:[A-Za-z0-9_-]{30,50}$/.test(token)) { err.textContent = 'Токен выглядит некорректно. Формат: 123456789:AA… — или оставьте поле пустым.'; tInput.focus(); return; }
     err.textContent = '';
-    const plan = $('#modalPlan').textContent;
-    const msg = `Здравствуйте! Хочу подключить AXIUMBOT.\nТариф: ${plan}\nКонтакт: ${u}\nТокен BotFather: ${token ? 'готов, передам при настройке' : 'нет, нужна помощь'}`;
-    $('#successText').textContent = `Заявка на тариф «${plan}» сформирована для ${u}. Отправьте её в поддержку — менеджер подключит бота в течение 15 минут.`;
-    $('#successLink').href = 'https://t.me/axiumbot_support_bot?text=' + encodeURIComponent(msg);
-    modal.classList.add('done');
-    setTimeout(() => $('#successLink').focus(), 60);
+
+    const plan = PLANS[currentPlan];
+    const checked = $('input[name="payMethod"]:checked', orderForm);
+    const method = METHODS[checked ? checked.value : (plan.free ? 'free' : 'sbp')];
+    const code = makeCode();
+    requestText = [
+      `Заявка ${code}`,
+      `Тариф: ${plan.name} — ${plan.price}`,
+      `Способ оплаты: ${method}`,
+      `Бизнес: ${biz}`,
+      `Контакт: ${u}`,
+      `Токен @BotFather: ${token ? 'готов, передам при настройке' : 'нет, нужна помощь'}`,
+    ].join('\n');
+
+    $('#sCode').textContent = code;
+    $('#sPlan').textContent = `${plan.name} · ${plan.price}`;
+    $('#sMethod').textContent = method;
+    $('#sBiz').textContent = biz;
+    $('#sUser').textContent = u;
+    $('#tgGo').href = tgUrl(currentPlan);
+    copyStatus.textContent = '';
+    setStep(2);
+    setTimeout(() => $('#copyBtn').focus(), 60);
   };
-  orderForm.addEventListener('submit', (e) => { e.preventDefault(); submitOrder(); });
-  $('#orderSubmit').addEventListener('click', (e) => { e.preventDefault(); submitOrder(); });
-  [uInput, tInput].forEach((el) => el.addEventListener('keydown', (e) => {
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err2) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  };
+
+  $('#copyBtn').addEventListener('click', async () => {
+    const ok = await copyText(requestText);
+    copyStatus.textContent = ok
+      ? 'Текст заявки скопирован — вставьте его в чат с ботом.'
+      : 'Не удалось скопировать автоматически — выделите данные вручную.';
+  });
+  $('#tgGo').addEventListener('click', () => { copyText(requestText); });
+  $('#backBtn').addEventListener('click', () => { setStep(1); setTimeout(() => bInput.focus(), 60); });
+
+  orderForm.addEventListener('submit', (e) => { e.preventDefault(); goConfirm(); });
+  $('#orderNext').addEventListener('click', (e) => { e.preventDefault(); goConfirm(); });
+  orderForm.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    if (e.target.tagName !== 'INPUT') return;
     e.preventDefault();
-    submitOrder();
-  }));
+    goConfirm();
+  });
 
   $('#year').textContent = new Date().getFullYear();
 })();
