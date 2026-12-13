@@ -95,6 +95,11 @@
               <div class="spark" id="spark" aria-hidden="true"></div>
               <ul class="feed" id="feed" aria-live="off"></ul>
             </div>
+            <div class="live-back glass" aria-hidden="true">
+              <div class="lb-head"><i></i><b>Группа администраторов · AXIUMBOT</b></div>
+              <p class="lb-text"><strong>Алина К.</strong> · VIP-зал, сегодня 19:00, 3 часа</p>
+              <div class="lb-actions"><span class="ag-chip ok">Подтвердить</span><span class="ag-chip no">Нет мест</span></div>
+            </div>
             <span class="float-chip fc-a" aria-hidden="true"><i></i>+38% заявок</span>
             <span class="float-chip fc-b" aria-hidden="true">Ответ ИИ · 0,8 с</span>
           </div>
@@ -183,6 +188,14 @@
               </div>
             </div>
             <div class="tg-body" id="tgBody" role="log" aria-live="polite" tabindex="0" aria-label="Переписка с ботом"></div>
+            <div class="ag" id="agCard" hidden>
+              <div class="ag-head"><i aria-hidden="true"></i><b>Группа администраторов · AXIUMBOT</b><span class="ag-status" id="agStatus" aria-live="polite"></span></div>
+              <p class="ag-text" id="agText"></p>
+              <div class="ag-actions">
+                <button type="button" class="ag-chip ok" id="agOk">Подтвердить</button>
+                <button type="button" class="ag-chip no" id="agNo">Нет мест</button>
+              </div>
+            </div>
             <div class="tg-chips" aria-label="Быстрые вопросы">
               <button type="button" class="tg-chip" data-q="Привет!">Привет!</button>
               <button type="button" class="tg-chip" data-q="Какие у вас цены?">Цены</button>
@@ -191,6 +204,10 @@
               <button type="button" class="tg-chip" data-q="Какие часы работы?">Часы работы</button>
               <button type="button" class="tg-chip" data-q="Есть скидки или акции?">Акции</button>
               <button type="button" class="tg-chip" data-q="Как отменить бронь?">Отмена</button>
+            </div>
+            <div class="tg-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="agToggle" aria-expanded="false" aria-controls="agCard">Показать карточку админа</button>
+              <a class="btn btn-ghost btn-sm" id="liveBot" target="_blank" rel="noopener noreferrer">Открыть живого демо-бота</a>
             </div>
             <form class="tg-input" id="tgForm" autocomplete="off" novalidate>
               <label for="tgInput" class="sr-only">Сообщение боту</label>
@@ -252,6 +269,14 @@
           <p class="lead">Начните бесплатно, а когда бот начнёт приносить заявки — выберите подходящий тариф.</p>
         </div>
 
+        <div class="bill reveal">
+          <div class="bill-pill" id="billPill" data-period="month" role="group" aria-label="Период оплаты">
+            <span class="bill-thumb" aria-hidden="true"></span>
+            <button type="button" class="bill-opt" data-period="month" aria-pressed="true">Месяц</button>
+            <button type="button" class="bill-opt" data-period="year" aria-pressed="false">Год <em>−20%</em></button>
+          </div>
+        </div>
+
         <div class="price-grid">
           <article class="plan glass spot reveal">
             <div class="plan-top">
@@ -273,7 +298,7 @@
               <div class="plan-name"><h3>Pro</h3><span class="hit">Хит продаж</span></div>
               <p class="plan-desc">Для бизнеса, который принимает заявки каждый день.</p>
             </div>
-            <div class="plan-price"><strong>990 ₽</strong><span>/ мес</span></div>
+            <div class="plan-price"><strong data-plan-price="pro" data-m="990" data-y="790" data-v="990">990 ₽</strong><span data-per>/ мес</span></div>
             <ul>
               <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот без ограничений срока</li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>До 3 000 ответов в месяц</li>
@@ -288,7 +313,7 @@
               <div class="plan-name"><h3>Business</h3></div>
               <p class="plan-desc">Максимум интеллекта и автоматизации.</p>
             </div>
-            <div class="plan-price"><strong>1 990 ₽</strong><span>/ мес</span></div>
+            <div class="plan-price"><strong data-plan-price="business" data-m="1990" data-y="1590" data-v="1990">1 990 ₽</strong><span data-per>/ мес</span></div>
             <ul>
               <li><svg aria-hidden="true"><use href="#check"/></svg>Топовые модели ИИ</li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>До 10 000 ответов в месяц</li>

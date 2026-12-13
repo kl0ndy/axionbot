@@ -744,7 +744,54 @@
     <dl class="bk">${b.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <div class="bk-foot"><svg aria-hidden="true"><use href="#tgicon"/></svg><span>Отправлено в чат администратора ${esc(b.company)}</span></div>
     ${stamp('in')}`));
-  const show = (r) => (r.type === 'card' ? addCard(r) : addMsg(r.text, 'in'));
+  const show = (r) => {
+    if (r.type !== 'card') return addMsg(r.text, 'in');
+    const el = addCard(r);
+    renderAdmin(r);
+    return el;
+  };
+
+  /* ---------- admin group approval card ---------- */
+  const agCard = $('#agCard');
+  const agToggle = $('#agToggle');
+  const agText = $('#agText');
+  const agStatus = $('#agStatus');
+  const agOk = $('#agOk');
+  const agNo = $('#agNo');
+  const AG_SAMPLE = { id: 'AX-DEMO', rows: [['Имя', 'Алина К.'], ['Услуга', 'VIP-зал'], ['Время', 'сегодня 19:00']] };
+  let agBooking = null;
+  const setAgOpen = (open) => {
+    agCard.hidden = !open;
+    agToggle.setAttribute('aria-expanded', String(open));
+    agToggle.textContent = open ? 'Скрыть карточку админа' : 'Показать карточку админа';
+  };
+  function renderAdmin(b) {
+    agBooking = b;
+    agText.innerHTML = `<strong>№ ${esc(b.id)}</strong> · ${b.rows.slice(0, 4).map(([, v]) => esc(v)).join(' · ')}`;
+    agOk.disabled = false;
+    agNo.disabled = false;
+    agStatus.textContent = '';
+    agStatus.classList.remove('no');
+    setAgOpen(true);
+  }
+  const decide = (ok) => {
+    if (!agBooking) return;
+    const id = agBooking.id;
+    addMsg(ok
+      ? `Бронь № ${id} подтверждена администратором ${companyName()}. Ждём вас!`
+      : `К сожалению, на выбранное время по заявке № ${id} мест нет. Напишите другое время — подберём ближайшее свободное окно.`, 'in');
+    agOk.disabled = true;
+    agNo.disabled = true;
+    agStatus.textContent = ok ? 'Подтверждено' : 'Нет мест';
+    agStatus.classList.toggle('no', !ok);
+  };
+  agOk.addEventListener('click', () => decide(true));
+  agNo.addEventListener('click', () => decide(false));
+  agToggle.addEventListener('click', () => {
+    if (!agCard.hidden) { setAgOpen(false); return; }
+    if (agBooking) setAgOpen(true); else renderAdmin(AG_SAMPLE);
+  });
+  $('#liveBot').href = 'https://' + ['t', 'me'].join('.') + '/cyberopbot';
 
   /* ---------- sending ---------- */
   const queue = [];
@@ -821,6 +868,8 @@
     flow.step = null;
     session.offered = false;
     session.awaitContact = false;
+    agBooking = null;
+    setAgOpen(false);
     chat.innerHTML = '<div class="tg-date">Сегодня</div>';
     if (note) addNote(note);
     addMsg(greeting(readKB()), 'in');
@@ -1049,28 +1098,51 @@
     goConfirm();
   });
 
-  $('#year').textContent = new Date().getFullYear();
-})();
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href*="axiumbot_support_bot"]');
-  if (!link) return;
+  /* ================= billing period ================= */
+  const billPill = $('#billPill');
+  const tweenPrice = (el, to) => {
+    const from = Number(el.dataset.v);
+    el.dataset.v = String(to);
+    cancelAnimationFrame(el._raf);
+    if (reduceMotion || from === to) { el.textContent = rub(to); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = easeOut(clamp((t - t0) / 450));
+      el.textContent = rub(from + (to - from) * p);
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+  };
+  const setBilling = (period) => {
+    const yearly = period === 'year';
+    billPill.dataset.period = period;
+    $$('.bill-opt', billPill).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
+    $$('[data-plan-price]').forEach((el) => {
+      const value = Number(yearly ? el.dataset.y : el.dataset.m);
+      tweenPrice(el, value);
+      el.parentElement.querySelector('[data-per]').textContent = yearly ? '/ мес · при оплате за год' : '/ мес';
+      PLANS[el.dataset.planPrice].price = `${rub(value)} / мес${yearly ? ' · оплата за год' : ''}`;
+    });
+  };
+  $$('.bill-opt', billPill).forEach((b) => b.addEventListener('click', () => setBilling(b.dataset.period)));
 
-  const modal = link.closest('.modal, .modal-card, [role="dialog"]') || document;
-  const rawText = (
-    modal.querySelector('pre, code, .request-text, .summary-text')?.textContent ||
-    modal.querySelector('textarea[readonly]')?.value ||
-    modal.innerText ||
-    ''
-  );
-
-  const match = rawText.match(/Заявка\s+AX-[^\n]*(?:\n(?:Тариф|Способ оплаты|Бизнес|Контакт|Токен)[^\n]*)*/);
-  const draft = match ? match[0].trim() : '';
-  if (!draft) return;
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(draft).catch(() => {});
+  /* ================= magnetic CTAs ================= */
+  if (finePointer && !reduceMotion) {
+    const PULL = 5;
+    $$('.nav-cta, .btn-primary').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+        const dy = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
+        btn.style.setProperty('--mx', `${(dx * PULL).toFixed(2)}px`);
+        btn.style.setProperty('--my', `${(dy * PULL).toFixed(2)}px`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.removeProperty('--mx');
+        btn.style.removeProperty('--my');
+      });
+    });
   }
 
-  const base = 'https://' + ['t', 'me'].join('.') + '/axiumbot_support_bot';
-  link.href = `${base}?text=${encodeURIComponent(draft)}`;
-}, true);
+  $('#year').textContent = new Date().getFullYear();
+})();
