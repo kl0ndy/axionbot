@@ -22,7 +22,7 @@ PLANS = {
 bot = Bot(token=SUPPORT_BOT_TOKEN)
 dp = Dispatcher()
 selected_plan: dict[int, str] = {}
-
+msg_to_client: dict[int, int] = {}
 
 @dp.message(F.chat.type == "private", CommandStart())
 async def cmd_start(message: Message, command: CommandObject) -> None:
@@ -40,7 +40,6 @@ async def cmd_start(message: Message, command: CommandObject) -> None:
         reply_markup=ReplyKeyboardRemove(),
     )
 
-
 @dp.message(F.chat.type == "private", F.text)
 async def forward_lead(message: Message) -> None:
     uid = message.from_user.id
@@ -49,29 +48,31 @@ async def forward_lead(message: Message) -> None:
     text = message.text.strip()
 
     try:
-        await bot.send_message(
+        sent = await bot.send_message(
             ADMIN_CHAT_ID,
-            f"Новая заявка — AXIUMBOT\nРаздел/тариф: {plan}\nОт: {username}\n\n{text}",
+            f"Сообщение от клиента — AXIUMBOT\nРаздел/тариф: {plan}\nОт: {username}\n\n{text}",
         )
-        print(f"[OK] Заявка от {username} отправлена в {ADMIN_CHAT_ID}")
+        msg_to_client[sent.message_id] = uid
         await message.answer(
-            "Заявка принята и переслана команде AXIUMBOT. Скоро ответим вам здесь.",
+            "Сообщение передано команде AXIUMBOT. Ответим вам прямо здесь.",
             reply_markup=ReplyKeyboardRemove(),
         )
     except Exception as exc:
-        print(f"[ERROR] Не удалось отправить в ADMIN_CHAT_ID={ADMIN_CHAT_ID}: {exc!r}")
-        await message.answer(
-            "Сообщение получено, но возникла ошибка пересылки в группу администраторов. "
-            "Проверьте ID группы в терминале.",
-            reply_markup=ReplyKeyboardRemove(),
-        )
+        print(f"[ERROR] {exc!r}")
+        await message.answer("Ошибка пересылки в группу администраторов.", reply_markup=ReplyKeyboardRemove())
 
+@dp.message(F.chat.id == ADMIN_CHAT_ID, F.reply_to_message, F.text)
+async def reply_to_client(message: Message) -> None:
+    client_id = msg_to_client.get(message.reply_to_message.message_id)
+    if not client_id:
+        return
+    try:
+        await bot.send_message(client_id, message.text.strip())
+    except Exception as exc:
+        await message.reply(f"Не удалось доставить клиенту: {exc}")
 
 async def main() -> None:
-    me = await bot.get_me()
-    print(f"[START] @{me.username} | ADMIN_CHAT_ID={ADMIN_CHAT_ID}")
     await dp.start_polling(bot)
-
 
 if __name__ == "__main__":
     asyncio.run(main())
