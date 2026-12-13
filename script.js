@@ -942,7 +942,7 @@
     const plan = $('#modalPlan').textContent;
     const msg = `Здравствуйте! Хочу подключить AXIUMBOT.\nТариф: ${plan}\nКонтакт: ${u}\nТокен BotFather: ${token ? 'готов, передам при настройке' : 'нет, нужна помощь'}`;
     $('#successText').textContent = `Заявка на тариф «${plan}» сформирована для ${u}. Отправьте её в поддержку — менеджер подключит бота в течение 15 минут.`;
-    $('#successLink').href = 'https://t.me/kl0ndy?text=' + encodeURIComponent(msg);
+    $('#successLink').href = 'https://t.me/axiumbot_support_bot?text=' + encodeURIComponent(msg);
     modal.classList.add('done');
     setTimeout(() => $('#successLink').focus(), 60);
   };
