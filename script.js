@@ -1057,15 +1057,19 @@ document.addEventListener('click', (event) => {
 
   const modal = link.closest('.modal, .modal-card, [role="dialog"]') || document;
   const rawText = (
-    modal.querySelector('pre, code, textarea[readonly], .request-text, .summary-text')?.textContent ||
+    modal.querySelector('pre, code, .request-text, .summary-text')?.textContent ||
     modal.querySelector('textarea[readonly]')?.value ||
     modal.innerText ||
     ''
   );
 
-  const match = rawText.match(/Заявка\s+AX-[\s\S]{0,420}/);
+  const match = rawText.match(/Заявка\s+AX-[^\n]*(?:\n(?:Тариф|Способ оплаты|Бизнес|Контакт|Токен)[^\n]*)*/);
   const draft = match ? match[0].trim() : '';
   if (!draft) return;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(draft).catch(() => {});
+  }
 
   const base = 'https://' + ['t', 'me'].join('.') + '/axiumbot_support_bot';
   link.href = `${base}?text=${encodeURIComponent(draft)}`;
