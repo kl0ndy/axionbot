@@ -12,7 +12,7 @@ SUPPORT_BOT_TOKEN = os.environ["SUPPORT_BOT_TOKEN"]
 ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])
 
 PLANS = {
-    "start": "Start (0 ₽ / 7 дней)",
+    "start": "Start (0 ₽ / 3 дня)",
     "pro": "Pro (990 ₽ / мес)",
     "business": "Business (1 990 ₽ / мес)",
     "vip": "VIP «Под ключ» (5 990 ₽)",
@@ -22,11 +22,6 @@ PLANS = {
 bot = Bot(token=SUPPORT_BOT_TOKEN)
 dp = Dispatcher()
 selected_plan: dict[int, str] = {}
-
-
-@dp.message(F.chat.type.in_({"group", "supergroup"}))
-async def log_group_id(message: Message) -> None:
-    print(f"[GROUP] title={message.chat.title!r} id={message.chat.id}")
 
 
 @dp.message(F.chat.type == "private", CommandStart())
