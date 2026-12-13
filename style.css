@@ -902,3 +902,9 @@ button.ag-chip:disabled { opacity: .45; cursor: default; }
   .live, .float-chip { translate: none !important; }
   .hero-stage, .depth, .aurora, .mesh { transform: none !important; }
 }
+.nav-cta,
+.btn-primary {
+  position: relative;
+  translate: 0 0 !important;
+  transform: none !important;
+}

@@ -955,7 +955,7 @@
 
   /* ================= order modal ================= */
   const PLANS = {
-    start: { name: 'Start', price: '0 ₽ / 7 дней', free: true },
+    start: { name: 'Start', price: '0 ₽ / 3 дня', free: true },
     pro: { name: 'Pro', price: '990 ₽ / мес' },
     business: { name: 'Business', price: '1 990 ₽ / мес' },
     vip: { name: 'VIP «Под ключ»', price: '5 990 ₽ разово' },
