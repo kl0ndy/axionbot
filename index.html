@@ -4,29 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AXIUMBOT — ИИ-администратор в Telegram для бизнеса</title>
-  <meta name="description" content="No-Code ИИ-администратор в Telegram: отвечает клиентам за 0.8 секунды, принимает заявки 24/7 и запускается за 3 минуты.">
-  <meta name="theme-color" content="#040611">
+  <meta name="description" content="ИИ-администратор в Telegram без программирования: отвечает клиентам за 0,8 секунды, принимает заявки круглосуточно и запускается за 3 минуты.">
+  <meta name="theme-color" content="#03040A">
   <script>
     (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
       try {
         var t = localStorage.getItem('axiumbot-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
   <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#818CF8"/>
-        <stop offset=".55" stop-color="#4F46E5"/>
+        <stop offset="0" stop-color="#A5B4FC"/>
+        <stop offset=".55" stop-color="#6366F1"/>
         <stop offset="1" stop-color="#38BDF8"/>
       </linearGradient>
       <symbol id="mark" viewBox="0 0 32 32">
@@ -50,10 +53,10 @@
       <div class="nav-links">
         <span class="nav-pill" aria-hidden="true"></span>
         <a href="#top">Обзор</a>
-        <a href="#demo">Тест-драйв ИИ</a>
+        <a href="#demo">Тест-драйв</a>
         <a href="#roi">Окупаемость</a>
         <a href="#pricing">Тарифы</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Вопросы</a>
       </div>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
@@ -70,42 +73,47 @@
 
   <main id="top">
     <!-- ================= HERO ================= -->
-    <section class="hero">
+    <section class="hero" data-scene>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="status-pill reveal"><span class="dot-live" aria-hidden="true"></span><b>No-Code ИИ-платформа</b> • Запуск за 3 минуты</span>
+          <span class="status-pill reveal"><span class="dot-live" aria-hidden="true"></span>Без кода · Запуск за 3 минуты</span>
           <h1 class="reveal" style="--d:.08s">Умный <span class="grad">ИИ-администратор</span> в Telegram для вашего бизнеса</h1>
           <p class="lead reveal" style="--d:.16s">Перестаньте терять клиентов из-за пропущенных звонков и долгих ответов. AXIUMBOT отвечает за доли секунды, знает ваш прайс наизусть и записывает клиентов круглосуточно — без программистов и операторов.</p>
           <div class="hero-ctas reveal" style="--d:.24s">
-            <a href="#demo" class="btn btn-primary">Протестировать ИИ-бота <span class="arrow" aria-hidden="true">→</span></a>
-            <button type="button" class="btn btn-ghost" data-order="Start • 0 ₽ / 7 дней">Создать бесплатно (7 дней)</button>
+            <a href="#demo" class="btn btn-primary">Протестировать бота <span class="arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="btn btn-ghost" data-order="Start • 0 ₽ / 7 дней">Создать бесплатно на 7 дней</button>
           </div>
           <div class="metrics reveal" style="--d:.32s">
             <div class="metric"><strong>3 мин</strong><span>запуск без кода</span></div>
-            <div class="metric"><strong>0.8 сек</strong><span>средний ответ</span></div>
+            <div class="metric"><strong>0,8 сек</strong><span>средний ответ</span></div>
             <div class="metric"><strong>24/7</strong><span>приём заявок</span></div>
           </div>
         </div>
 
-        <div class="live glass spot reveal" style="--d:.2s" aria-label="Демонстрация живой ленты заявок">
-          <div class="live-head">
-            <span class="live-title"><svg width="16" height="16" aria-hidden="true"><use href="#mark"/></svg>AXIUMBOT // LIVE STREAM</span>
-            <span class="badge-live"><i aria-hidden="true"></i>LIVE</span>
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="live glass spot reveal" style="--d:.2s" aria-label="Демонстрация живой ленты заявок">
+              <div class="live-head">
+                <span class="live-title"><svg width="16" height="16" aria-hidden="true"><use href="#mark"/></svg>Поток заявок</span>
+                <span class="badge-live"><i aria-hidden="true"></i>В эфире</span>
+              </div>
+              <div class="live-stats">
+                <div class="live-stat"><span>Заявок сегодня</span><strong id="statLeads">147</strong><em>+38%</em></div>
+                <div class="live-stat"><span>Ответ ИИ</span><strong id="statReply">0,8 с</strong><em>в норме</em></div>
+                <div class="live-stat"><span>Пропущено</span><strong>0</strong><em>за 30 дней</em></div>
+              </div>
+              <div class="spark" id="spark" aria-hidden="true"></div>
+              <ul class="feed" id="feed" aria-live="off"></ul>
+            </div>
           </div>
-          <div class="live-stats">
-            <div class="live-stat"><span>Заявок сегодня</span><strong id="statLeads">147</strong><em>+38%</em></div>
-            <div class="live-stat"><span>Ответ ИИ</span><strong id="statReply">0.8 с</strong><em>в норме</em></div>
-            <div class="live-stat"><span>Пропущено</span><strong>0</strong><em>за 30 дней</em></div>
-          </div>
-          <div class="spark" id="spark" aria-hidden="true"></div>
-          <ul class="feed" id="feed" aria-live="off"></ul>
         </div>
       </div>
     </section>
 
     <!-- ================= FEATURES ================= -->
-    <section class="strip" aria-label="Возможности">
-      <div class="container strip-inner">
+    <section class="strip" data-scene aria-label="Возможности">
+      <div class="container depth strip-inner">
         <article class="feature glass spot reveal">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
           <h3>Мгновенные ответы</h3>
@@ -114,7 +122,7 @@
         <article class="feature glass spot reveal" style="--d:.06s">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
           <h3>Запись и бронь</h3>
-          <p>Собирает дату, время и контакт — и отправляет готовую заявку вам в ЛС.</p>
+          <p>Собирает услугу, время и контакт — и отправляет готовую заявку вам в чат.</p>
         </article>
         <article class="feature glass spot reveal" style="--d:.12s">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h12"/></svg></span>
@@ -123,19 +131,20 @@
         </article>
         <article class="feature glass spot reveal" style="--d:.18s">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
-          <h3>Анти-спам защита</h3>
+          <h3>Защита от спама</h3>
           <p>Фильтрует ботов и флуд, оставляя только живых клиентов.</p>
         </article>
       </div>
     </section>
 
-    <!-- ================= DEMO ================= -->
-    <section id="demo">
-      <div class="container">
+    <!-- ================= SANDBOX ================= -->
+    <section id="demo" data-scene>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container depth">
         <div class="section-head reveal">
-          <span class="eyebrow"><span class="tag">Тест-драйв</span>Попробуйте прямо сейчас</span>
+          <span class="eyebrow">Тест-драйв без регистрации</span>
           <h2>Обучите бота за 10 секунд — и напишите ему как клиент</h2>
-          <p class="lead">Измените название и прайс слева, нажмите «Обновить знания бота», а затем задайте вопрос в чате. Ответы строятся только на вашем тексте.</p>
+          <p class="lead">Измените название и прайс слева, а затем задайте вопрос в чате. Бот перечитывает ваш текст при каждом сообщении и отвечает только по нему.</p>
         </div>
 
         <div class="demo-grid">
@@ -163,17 +172,17 @@
 Еда и напитки: снеки и энергетики на баре, можно заказать пиццу.</textarea>
             </div>
             <div class="kb-foot">
-              <span class="kb-note" id="kbNote" aria-live="polite">Бот учится на вашем тексте мгновенно</span>
+              <span class="kb-note" id="kbNote" aria-live="polite">Бот читает ваш текст при каждом сообщении</span>
               <button type="button" class="btn btn-primary btn-sm" id="kbUpdate">Обновить знания бота</button>
             </div>
           </div>
 
           <div class="tg glass reveal" style="--d:.1s" aria-label="Демо-чат Telegram">
             <div class="tg-head">
-              <div class="tg-av"><svg aria-hidden="true"><use href="#mark" style="--x:0"/></svg></div>
+              <div class="tg-av" id="tgAvatar" aria-hidden="true">CC</div>
               <div class="tg-who">
                 <b><span id="tgName">CyberArena Club</span>
-                  <svg class="verified" viewBox="0 0 24 24" aria-label="Проверенный бот"><path fill="currentColor" d="M12 1.5 14.6 4l3.6-.4.8 3.5 3.1 1.9-1.3 3.4 1.3 3.4-3.1 1.9-.8 3.5-3.6-.4L12 22.5 9.4 20l-3.6.4-.8-3.5-3.1-1.9 1.3-3.4-1.3-3.4L5 6.3l.8-3.5 3.6.4L12 1.5Z"/><path d="m8 12.2 2.7 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Проверенный бот"><path fill="currentColor" d="M12 1.5 14.6 4l3.6-.4.8 3.5 3.1 1.9-1.3 3.4 1.3 3.4-3.1 1.9-.8 3.5-3.6-.4L12 22.5 9.4 20l-3.6.4-.8-3.5-3.1-1.9 1.3-3.4-1.3-3.4L5 6.3l.8-3.5 3.6.4L12 1.5Z"/><path d="m8 12.2 2.7 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </b>
                 <span id="tgStatus" aria-live="polite">в сети</span>
               </div>
@@ -182,8 +191,8 @@
                 <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
               </div>
             </div>
-            <div class="tg-body" id="tgBody" role="log" aria-live="polite"></div>
-            <div class="tg-chips" aria-label="Быстрые ответы">
+            <div class="tg-body" id="tgBody" role="log" aria-live="polite" tabindex="0" aria-label="Переписка с ботом"></div>
+            <div class="tg-chips" aria-label="Быстрые вопросы">
               <button type="button" class="tg-chip" data-q="Привет!">Привет!</button>
               <button type="button" class="tg-chip" data-q="Какие у вас цены?">Цены</button>
               <button type="button" class="tg-chip" data-q="Хочу забронировать место">Забронировать</button>
@@ -192,10 +201,10 @@
               <button type="button" class="tg-chip" data-q="Есть скидки или акции?">Акции</button>
               <button type="button" class="tg-chip" data-q="Как отменить бронь?">Отмена</button>
             </div>
-            <form class="tg-input" id="tgForm" autocomplete="off">
+            <form class="tg-input" id="tgForm" autocomplete="off" novalidate>
               <label for="tgInput" class="sr-only">Сообщение боту</label>
-              <input id="tgInput" type="text" placeholder="Напишите сообщение…" maxlength="300">
-              <button type="submit" class="send" id="tgSend" disabled aria-label="Отправить">
+              <textarea id="tgInput" rows="1" placeholder="Напишите сообщение…" maxlength="400" enterkeyhint="send"></textarea>
+              <button type="button" class="send is-empty" id="tgSend" aria-label="Отправить сообщение">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </form>
@@ -205,10 +214,10 @@
     </section>
 
     <!-- ================= ROI ================= -->
-    <section id="roi">
-      <div class="container">
+    <section id="roi" data-scene>
+      <div class="container depth">
         <div class="section-head center reveal">
-          <span class="eyebrow"><span class="tag">Окупаемость</span>Калькулятор прибыли</span>
+          <span class="eyebrow">Калькулятор окупаемости</span>
           <h2>Сколько денег вы теряете на пропущенных заявках</h2>
           <p class="lead">Передвиньте ползунки — и посмотрите, какую выручку AXIUMBOT вернёт вашему бизнесу каждый месяц.</p>
         </div>
@@ -243,10 +252,11 @@
     </section>
 
     <!-- ================= PRICING ================= -->
-    <section id="pricing">
-      <div class="container">
+    <section id="pricing" data-scene>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container depth">
         <div class="section-head center reveal">
-          <span class="eyebrow"><span class="tag">Тарифы</span>1 умный бот на любом плане</span>
+          <span class="eyebrow">Тарифы</span>
           <h2>Прозрачные цены без скрытых платежей</h2>
           <p class="lead">Начните бесплатно, а когда бот начнёт приносить заявки — выберите подходящий тариф.</p>
         </div>
@@ -277,7 +287,7 @@
               <li><svg aria-hidden="true"><use href="#check"/></svg>1 ИИ-бот без ограничений срока</li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>До 3 000 ответов в месяц</li>
               <li><svg aria-hidden="true"><use href="#check"/></svg>Без рекламной подписи</li>
-              <li><svg aria-hidden="true"><use href="#check"/></svg>Анти-спам защита</li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg>Защита от спама</li>
             </ul>
             <button type="button" class="btn btn-primary btn-block" data-order="Pro • 990 ₽ / мес">Подключить Pro <span class="arrow" aria-hidden="true">→</span></button>
           </article>
@@ -317,10 +327,10 @@
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section id="faq">
-      <div class="container faq-wrap">
+    <section id="faq" data-scene>
+      <div class="container depth faq-wrap">
         <div class="faq-side reveal">
-          <span class="eyebrow"><span class="tag">FAQ</span>Частые вопросы</span>
+          <span class="eyebrow">Вопросы и ответы</span>
           <h2>Отвечаем честно и по делу</h2>
           <p class="lead">Не нашли ответ? Напишите нам в Telegram — ответим за пару минут.</p>
           <a class="btn btn-ghost tg-link" href="https://t.me/kl0ndy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16"><use href="#tgicon"/></svg>Написать @kl0ndy</a>
@@ -351,14 +361,14 @@
     </section>
 
     <!-- ================= CTA ================= -->
-    <section style="padding-top:20px">
-      <div class="container">
+    <section class="cta" data-scene>
+      <div class="container depth">
         <div class="cta-band glass spot reveal">
           <h2>Пусть ИИ работает, пока вы спите</h2>
           <p class="lead">Подключите AXIUMBOT за 3 минуты и перестаньте терять клиентов уже сегодня.</p>
-          <div class="hero-ctas" style="justify-content:center">
+          <div class="hero-ctas">
             <button type="button" class="btn btn-primary" data-order="Start • 0 ₽ / 7 дней">Создать бесплатно <span class="arrow" aria-hidden="true">→</span></button>
-            <a href="#demo" class="btn btn-ghost">Протестировать ИИ-бота</a>
+            <a href="#demo" class="btn btn-ghost">Протестировать бота</a>
           </div>
         </div>
       </div>
@@ -374,14 +384,14 @@
             <svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg>
             <span class="logo-word">AXIUMBOT</span>
           </a>
-          <p>No-Code ИИ-администратор в Telegram, который отвечает клиентам и принимает заявки 24/7.</p>
-          <span class="sys"><i aria-hidden="true"></i>Все серверы активны • 99.98%</span>
+          <p>ИИ-администратор в Telegram без программирования: отвечает клиентам и принимает заявки круглосуточно.</p>
+          <span class="sys"><i aria-hidden="true"></i>Все серверы работают · 99,98%</span>
         </div>
         <div>
           <h4>Продукт</h4>
           <ul>
             <li><a href="#top">Обзор</a></li>
-            <li><a href="#demo">Тест-драйв ИИ</a></li>
+            <li><a href="#demo">Тест-драйв</a></li>
             <li><a href="#roi">Окупаемость</a></li>
             <li><a href="#pricing">Тарифы</a></li>
           </ul>
@@ -389,7 +399,7 @@
         <div>
           <h4>Компания</h4>
           <ul>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#faq">Вопросы и ответы</a></li>
             <li><button type="button" data-order="VIP «Под ключ» • 5 990 ₽ разово">Настройка под ключ</button></li>
             <li><button type="button" data-order="Business • 1 990 ₽ / мес">Для бизнеса</button></li>
           </ul>
@@ -419,7 +429,7 @@
       <div class="modal-head">
         <span class="modal-plan" id="modalPlan">Pro • 990 ₽ / мес</span>
         <h3 id="modalTitle">Подключение AXIUMBOT</h3>
-        <p class="lead" style="font-size:15px">Оставьте контакт — менеджер настроит бота и пришлёт ссылку на оплату.</p>
+        <p class="lead">Оставьте контакт — менеджер настроит бота и пришлёт ссылку на оплату.</p>
       </div>
       <form id="orderForm" novalidate>
         <div class="field">
@@ -427,12 +437,12 @@
           <input id="oUser" class="input" type="text" placeholder="@username" autocomplete="username" required>
         </div>
         <div class="field">
-          <label for="oToken">API-токен от @BotFather <span style="font-weight:500;color:var(--faint)">(необязательно)</span></label>
+          <label for="oToken">API-токен от @BotFather <span class="optional">(необязательно)</span></label>
           <input id="oToken" class="input" type="password" placeholder="123456789:AAH…" autocomplete="off" spellcheck="false">
           <span class="hint">Токен не отправляется в сообщении — передадите его менеджеру при настройке.</span>
         </div>
         <p class="err" id="oErr" role="alert"></p>
-        <button type="submit" class="btn btn-primary btn-block">Отправить заявку <span class="arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-primary btn-block" id="orderSubmit">Отправить заявку <span class="arrow" aria-hidden="true">→</span></button>
       </form>
       <div class="modal-success">
         <span class="success-ic"><svg aria-hidden="true"><use href="#check"/></svg></span>
@@ -443,6 +453,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
