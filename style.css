@@ -965,3 +965,8 @@ button.ag-chip:disabled { opacity: .45; cursor: default; }
     line-height: 1.15 !important;
   }
 }
+@media (max-width: 960px) {
+  /* Прижимаем плавающие элементы к краям, чтобы не было горизонтального скролла */
+  .float-chip.fc-a { left: 0; top: 10px; font-size: 11px; padding: 6px 10px; }
+  .float-chip.fc-b { right: 0; bottom: 10px; font-size: 11px; padding: 6px 10px; }
+}
